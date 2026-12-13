@@ -1,0 +1,12 @@
+[project]
+name = "airport-ground-operations-analytics"
+version = "1.1.0"
+description = "Distributed ETL pipeline for airport ground operations using Python, Apache Kafka, Amazon S3 (boto3), Apache Spark, and Power BI."
+requires-python = ">=3.10"
+authors = [
+  { name = "Francis Akash X", email = "francisakashx@outlook.com" }
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

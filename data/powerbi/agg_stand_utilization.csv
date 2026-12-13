@@ -1,0 +1,9 @@
+stand_id,terminal,flights_served,total_operations,avg_delay_min,avg_resource_utilization_pct,weighted_resource_utilization_pct,delayed_event_rate_pct
+S01,T1,4,20,20.6,80.0,78.85,50.0
+S02,T1,5,25,20.04,78.0,81.54,40.0
+S03,T1,6,30,5.1,86.94,88.46,3.33
+S04,T1,3,15,11.2,72.22,74.36,6.67
+S05,T2,5,25,9.04,77.0,78.46,0.0
+S06,T2,5,25,19.48,84.33,86.15,60.0
+S07,T2,3,15,2.93,76.11,79.49,0.0
+S08,T2,5,25,12.92,81.67,84.62,20.0

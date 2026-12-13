@@ -1,0 +1,31 @@
+{
+  "name": "Airport Ground Operations Control",
+  "dataColors": [
+    "#0B4F6C",
+    "#1E88A8",
+    "#E07A22",
+    "#C83E37",
+    "#2E7D5B",
+    "#6C7A89"
+  ],
+  "background": "#F7F9FB",
+  "foreground": "#16202A",
+  "tableAccent": "#0B4F6C",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 13,
+      "color": "#16202A"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Bold",
+      "fontSize": 24,
+      "color": "#0B4F6C"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#4A5866"
+    }
+  }
+}

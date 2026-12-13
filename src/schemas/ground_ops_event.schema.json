@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "title": "AirportGroundOpsEvent",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "event_timestamp",
+    "flight_number",
+    "airline_code",
+    "aircraft_type",
+    "origin_iata",
+    "destination_iata",
+    "stand_id",
+    "terminal",
+    "operation_type",
+    "scheduled_start",
+    "actual_start",
+    "scheduled_end",
+    "actual_end",
+    "delay_minutes",
+    "resource_units_assigned",
+    "resource_units_capacity",
+    "event_status"
+  ],
+  "properties": {
+    "event_id": { "type": "string", "minLength": 4 },
+    "event_timestamp": { "type": "string" },
+    "flight_number": { "type": "string", "pattern": "^[A-Z0-9]{2}[0-9]{2,4}$" },
+    "airline_code": { "type": "string", "minLength": 2, "maxLength": 3 },
+    "aircraft_type": { "type": "string" },
+    "origin_iata": { "type": "string", "minLength": 3, "maxLength": 3 },
+    "destination_iata": { "type": "string", "minLength": 3, "maxLength": 3 },
+    "stand_id": { "type": "string", "pattern": "^S[0-9]{2}$" },
+    "terminal": { "type": "string", "enum": ["T1", "T2"] },
+    "operation_type": {
+      "type": "string",
+      "enum": ["BAGGAGE_HANDLING", "REFUELING", "CATERING", "CLEANING", "PUSHBACK"]
+    },
+    "scheduled_start": { "type": "string" },
+    "actual_start": { "type": "string" },
+    "scheduled_end": { "type": "string" },
+    "actual_end": { "type": "string" },
+    "delay_minutes": { "type": "integer", "minimum": -30, "maximum": 720 },
+    "resource_units_assigned": { "type": "integer", "minimum": 1, "maximum": 20 },
+    "resource_units_capacity": { "type": "integer", "minimum": 1, "maximum": 20 },
+    "event_status": { "type": "string", "enum": ["COMPLETED", "DELAYED", "IN_PROGRESS"] }
+  }
+}

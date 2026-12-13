@@ -1,0 +1,6 @@
+operation_type,operation_label,standard_sequence,planned_duration_min,unit_capacity
+BAGGAGE_HANDLING,Baggage Handling,1,22,4
+REFUELING,Refueling,2,18,2
+CATERING,Catering,3,20,2
+CLEANING,Cabin Cleaning,4,24,3
+PUSHBACK,Pushback & Towing,5,8,2

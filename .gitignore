@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Environment & secrets
+.env
+.env.local
+*.pem
+
+# Apache Spark & Hadoop local state
+spark-warehouse/
+metastore_db/
+derby.log
+checkpoints/
+
+# Local runtime staging & logs
+logs/
+tmp/
+data/quarantine/*.jsonl
+data/curated/*.parquet
+data/local_s3/
+
+# Power BI temporary cache
+*.abf
+*.pbix.bak
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

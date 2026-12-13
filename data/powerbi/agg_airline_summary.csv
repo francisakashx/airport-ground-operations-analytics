@@ -1,0 +1,6 @@
+airline_code,flights_handled,total_operations,avg_delay_min,on_time_rate_pct,avg_resource_utilization_pct
+6E,7,35,10.0,85.71,82.86
+AI,7,35,14.06,85.71,75.95
+IX,2,10,31.0,0.0,81.67
+QP,12,60,12.18,75.0,76.11
+SG,8,40,10.78,82.5,87.92

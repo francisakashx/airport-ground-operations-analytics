@@ -1,0 +1,6 @@
+operation_type,total_operations,completed_count,delayed_count,in_progress_count,avg_delay_min,max_delay_min,avg_scheduled_duration_min,avg_actual_duration_min,total_units_assigned,total_units_capacity,weighted_resource_utilization_pct
+BAGGAGE_HANDLING,36,27,9,0,12.69,46,22.0,24.33,131,144,90.97
+CATERING,36,27,9,0,13.03,46,20.0,21.64,53,72,73.61
+CLEANING,36,26,7,3,12.89,48,24.0,26.03,91,108,84.26
+PUSHBACK,36,26,7,3,12.78,47,8.0,9.89,54,72,75.0
+REFUELING,36,28,8,0,12.89,44,18.0,20.08,56,72,77.78

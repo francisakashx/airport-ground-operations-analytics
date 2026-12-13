@@ -1,0 +1,71 @@
+// Full DAX measure catalog covering every operation, stand, flight, status, and quarantine event
+
+Total Ground Operations =
+COUNTROWS(fact_ground_operations)
+
+Total Flights =
+DISTINCTCOUNT(fact_ground_operations[flight_number])
+
+Completed Operations =
+CALCULATE(
+    [Total Ground Operations],
+    fact_ground_operations[event_status] = "COMPLETED"
+)
+
+Delayed Operations =
+CALCULATE(
+    [Total Ground Operations],
+    fact_ground_operations[event_status] = "DELAYED"
+)
+
+In-Progress Operations =
+CALCULATE(
+    [Total Ground Operations],
+    fact_ground_operations[event_status] = "IN_PROGRESS"
+)
+
+On-Time Operation Rate % =
+DIVIDE(
+    CALCULATE([Total Ground Operations], fact_ground_operations[is_delayed] = 0),
+    [Total Ground Operations],
+    0
+)
+
+Delayed Operation Rate % =
+DIVIDE(
+    CALCULATE([Total Ground Operations], fact_ground_operations[is_delayed] = 1),
+    [Total Ground Operations],
+    0
+)
+
+Average Delay (Min) =
+AVERAGE(fact_ground_operations[delay_minutes])
+
+Max Delay (Min) =
+MAX(fact_ground_operations[delay_minutes])
+
+Average Scheduled Duration (Min) =
+AVERAGE(fact_ground_operations[scheduled_duration_min])
+
+Average Actual Duration (Min) =
+AVERAGE(fact_ground_operations[turnaround_duration_min])
+
+Average Duration Variance (Min) =
+AVERAGE(fact_ground_operations[duration_variance_min])
+
+Weighted Resource Utilization % =
+DIVIDE(
+    SUM(fact_ground_operations[resource_units_assigned]),
+    SUM(fact_ground_operations[resource_units_capacity]),
+    0
+)
+
+Quarantined Events =
+COUNTROWS(audit_quarantined_events)
+
+Schema Rejection Rate % =
+DIVIDE(
+    [Quarantined Events],
+    [Total Ground Operations] + [Quarantined Events],
+    0
+)
