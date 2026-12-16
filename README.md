@@ -18,19 +18,23 @@ flowchart LR
     S3Gold --> PBI["4-Page Power BI Dashboard"]
 ```
 
-## Dashboard Previews
+## Power BI Dashboard
 
-### Operations Overview
-[docs/screenshots/01_operations_overview.png]
+### 1. Operations Overview
 
-### Operation-by-Operation Performance
-[docs/screenshots/02_operation_by_operation.png]
+![Operations Overview](docs/screenshots/01-operations-overview.png)
 
-### Stand & Flight Explorer
-[docs/screenshots/03_stand_flight_explorer.png]
+### 2. Operation Performance
 
-### Data Quality & Quarantine
-[docs/screenshots/04_data_quality_quarantine.png]
+![Operation Performance](docs/screenshots/02-operation-performance.png)
+
+### 3. Stand & Flight Event Explorer
+
+![Stand & Flight Explorer](docs/screenshots/03-stand-flight-explorer.png)
+
+### 4. Data Quality & Quarantine Audit
+
+![Data Quality Audit](docs/screenshots/04-data-quality-audit.png)
 
 ## Key Capabilities
 - **Event generation & Kafka streaming (`src/producer/event_generator.py`)**: Generates turnaround events across all five operations (`BAGGAGE_HANDLING`, `REFUELING`, `CATERING`, `CLEANING`, `PUSHBACK`) and all three statuses (`COMPLETED`, `DELAYED`, `IN_PROGRESS`), publishing JSON messages keyed by `stand_id` to Apache Kafka.
