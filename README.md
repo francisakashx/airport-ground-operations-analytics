@@ -1,6 +1,6 @@
 # Airport Ground Operations Analytics: Distributed Data Pipeline
 
-End-to-end ETL pipeline built originally as part of a six-member collaborative engineering project to simulate, stream, validate, and expose every airport turnaround operation for Power BI reporting.
+End-to-end ETL pipeline project to simulate, stream, validate, and expose every airport turnaround operation for Power BI reporting.
 
 ## Architecture
 
