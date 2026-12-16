@@ -18,6 +18,20 @@ flowchart LR
     S3Gold --> PBI["4-Page Power BI Dashboard"]
 ```
 
+## Dashboard Previews
+
+### Operations Overview
+[docs/screenshots/01_operations_overview.png]
+
+### Operation-by-Operation Performance
+[docs/screenshots/02_operation_by_operation.png]
+
+### Stand & Flight Explorer
+[docs/screenshots/03_stand_flight_explorer.png]
+
+### Data Quality & Quarantine
+[docs/screenshots/04_data_quality_quarantine.png]
+
 ## Key Capabilities
 - **Event generation & Kafka streaming (`src/producer/event_generator.py`)**: Generates turnaround events across all five operations (`BAGGAGE_HANDLING`, `REFUELING`, `CATERING`, `CLEANING`, `PUSHBACK`) and all three statuses (`COMPLETED`, `DELAYED`, `IN_PROGRESS`), publishing JSON messages keyed by `stand_id` to Apache Kafka.
 - **Amazon S3 synchronization (`src/storage/s3_sync.py`)**: Uses `boto3` to upload raw, curated Parquet, and Power BI export layers to AWS S3 or a local LocalStack S3 endpoint (with an offline directory mirror in `local` mode).
