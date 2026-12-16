@@ -1,0 +1,30 @@
+table dim_stands
+	lineageTag: 158aa54d-ff94-42e1-8980-e9691b2c42dd
+
+	column stand_id
+		dataType: string
+		lineageTag: 1fd59647-56b7-4435-9f9b-8823b144b298
+		summarizeBy: none
+		sourceColumn: stand_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column terminal
+		dataType: string
+		lineageTag: db288ab9-2b46-4f7f-adb0-a1c0d76cab81
+		summarizeBy: none
+		sourceColumn: terminal
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_stands = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("E:\airport-ground-operations-analytics\data\powerbi\dim_stands.csv"), [Delimiter = ",", Columns = 2, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true])
+				in
+				  #"Promoted headers"
+
+	annotation PBI_ResultType = Table
+

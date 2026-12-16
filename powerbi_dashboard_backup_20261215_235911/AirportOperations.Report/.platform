@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "AirportOperations"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "50298fe9-3c5d-4ce9-8f3b-e971696ec082"
+  }
+}

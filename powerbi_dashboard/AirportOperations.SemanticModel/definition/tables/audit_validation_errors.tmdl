@@ -1,0 +1,75 @@
+table audit_validation_errors
+	lineageTag: 9e4b1c2d-8f31-4a7b-91e2-6c7d8e9f0200
+
+	column quarantine_id
+		lineageTag: 9e4b1c2d-8f31-4a7b-91e2-6c7d8e9f0201
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [quarantine_id]
+
+		annotation SummarizationSetBy = Automatic
+
+	column raw_event_id
+		lineageTag: 9e4b1c2d-8f31-4a7b-91e2-6c7d8e9f0202
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [raw_event_id]
+
+		annotation SummarizationSetBy = Automatic
+
+	column error_code
+		lineageTag: 9e4b1c2d-8f31-4a7b-91e2-6c7d8e9f0203
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [error_code]
+
+		annotation SummarizationSetBy = Automatic
+
+	column error_label
+		lineageTag: 9e4b1c2d-8f31-4a7b-91e2-6c7d8e9f0204
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [error_label]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition audit_validation_errors = calculated
+		mode: import
+		source =
+				VAR Base = audit_quarantined_events
+				VAR MaxTokens =
+				    MAXX(
+				        Base,
+				        PATHLENGTH(SUBSTITUTE(audit_quarantined_events[error_reason], ";", "|"))
+				    )
+				RETURN
+				FILTER(
+				    SELECTCOLUMNS(
+				        GENERATE(
+				            Base,
+				            GENERATESERIES(1, MaxTokens)
+				        ),
+				        "quarantine_id", audit_quarantined_events[quarantine_id],
+				        "raw_event_id", audit_quarantined_events[raw_event_id],
+				        "error_code", TRIM(PATHITEM(SUBSTITUTE(audit_quarantined_events[error_reason], ";", "|"), [Value], TEXT)),
+				        "error_label",
+				            VAR code = TRIM(PATHITEM(SUBSTITUTE(audit_quarantined_events[error_reason], ";", "|"), [Value], TEXT))
+				            RETURN
+				                SWITCH(
+				                    code,
+				                    "invalid_flight_number", "Invalid Flight Number",
+				                    "invalid_stand_id", "Invalid Stand ID",
+				                    "invalid_terminal", "Invalid Terminal",
+				                    "invalid_operation_type", "Invalid Operation Type",
+				                    "invalid_event_status", "Invalid Event Status",
+				                    "invalid_event_timestamp", "Invalid Event Timestamp",
+				                    "invalid_delay_minutes", "Invalid Delay Minutes",
+				                    "invalid_resource_units", "Invalid Resource Units",
+				                    code
+				                )
+				    ),
+				    [error_code] <> ""
+				)
+
+	annotation PBI_Id = 9e4b1c2d8f314a7b91e26c7d8e9f0299
+

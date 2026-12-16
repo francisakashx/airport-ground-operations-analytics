@@ -1,0 +1,46 @@
+table audit_quarantined_events
+	lineageTag: 73b7c6c1-4de7-4969-9055-5f7fa6bde7ca
+
+	column quarantine_id
+		dataType: string
+		lineageTag: 01789989-fe53-4451-a177-038b5e456841
+		summarizeBy: none
+		sourceColumn: quarantine_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column raw_event_id
+		dataType: string
+		lineageTag: cd7eb952-775b-4906-9aa9-f19dc178957d
+		summarizeBy: none
+		sourceColumn: raw_event_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column error_reason
+		dataType: string
+		lineageTag: 79e5fa38-5cdd-4253-8e73-6de507074a8b
+		summarizeBy: none
+		sourceColumn: error_reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column raw_payload
+		dataType: string
+		lineageTag: 06c0db17-8f9f-44c6-9fbc-87dabf024179
+		summarizeBy: none
+		sourceColumn: raw_payload
+
+		annotation SummarizationSetBy = Automatic
+
+	partition audit_quarantined_events = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("E:\airport-ground-operations-analytics\data\powerbi\audit_quarantined_events.csv"), [Delimiter = ",", Columns = 4, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true])
+				in
+				  #"Promoted headers"
+
+	annotation PBI_ResultType = Table
+

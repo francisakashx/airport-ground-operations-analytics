@@ -1,0 +1,51 @@
+relationship 074ac0f2-2450-4daf-8ecc-2033d4817246
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_ground_operations.event_timestamp
+	toColumn: LocalDateTable_3a00d722-952a-4e27-aa36-353c4ab3386b.Date
+
+relationship 02bbe6df-30b1-43c4-beb7-23b82d8fead4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_ground_operations.scheduled_start
+	toColumn: LocalDateTable_cbef7286-c48b-4cb7-b0ff-ee741014a3ad.Date
+
+relationship 3bbe0c26-95d4-40be-be73-13e4653a5cb1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_ground_operations.actual_start
+	toColumn: LocalDateTable_66da801d-79e4-4d9e-8a46-b6f19934c934.Date
+
+relationship a7cc25b9-5db0-4587-a457-85f1e56b06c5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_ground_operations.scheduled_end
+	toColumn: LocalDateTable_9f5226db-e2d4-45a1-a784-f820396a1aae.Date
+
+relationship 11fd417c-40e8-452b-9866-dccab870cdbc
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_ground_operations.actual_end
+	toColumn: LocalDateTable_fa9817d9-aaa4-4bfd-b419-125b91b8114b.Date
+
+relationship 1f43ea3c-5d8e-499d-a528-45269f516513
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_ground_operations.event_date
+	toColumn: LocalDateTable_7f514b81-9802-48e8-a008-c5be9540d137.Date
+
+relationship AutoDetected_cbaa0fb0-3ea1-4430-a164-ad0ef6b69bef
+	isActive: false
+	fromColumn: fact_ground_operations.flight_number
+	toColumn: fact_flight_delays.flight_number
+
+relationship 784ac8c9-f069-b635-e697-f4332ba9625c
+	fromColumn: fact_ground_operations.operation_type
+	toColumn: dim_operations.operation_type
+
+relationship 517da3a6-f694-966a-1179-f49eee1179c7
+	fromColumn: fact_ground_operations.stand_id
+	toColumn: dim_stands.stand_id
+
+relationship b505a2d1-d7cd-aa00-4021-52f6b56c4f0a
+	fromColumn: fact_ground_operations.airline_code
+	toColumn: agg_airline_summary.airline_code
+
+relationship 9e4b1c2d-8f31-4a7b-91e2-6c7d8e9f0300
+	fromColumn: audit_validation_errors.quarantine_id
+	toColumn: audit_quarantined_events.quarantine_id
+

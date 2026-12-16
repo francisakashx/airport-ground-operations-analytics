@@ -1,0 +1,279 @@
+table fact_ground_operations
+	lineageTag: d8d3267d-ab39-48cb-88a7-d19557aa217c
+
+	column event_id
+		dataType: string
+		lineageTag: dcf8f3fb-9055-460a-bfad-a480ab9dec25
+		summarizeBy: none
+		sourceColumn: event_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 90265fd0-bc5b-4cc5-97d7-229ed9cae0f9
+		summarizeBy: none
+		sourceColumn: event_timestamp
+
+		variation Variation
+			isDefault
+			relationship: 074ac0f2-2450-4daf-8ecc-2033d4817246
+			defaultHierarchy: LocalDateTable_3a00d722-952a-4e27-aa36-353c4ab3386b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column flight_number
+		dataType: string
+		lineageTag: a7577383-1456-42df-80f9-411aaccd92f6
+		summarizeBy: none
+		sourceColumn: flight_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column airline_code
+		dataType: string
+		lineageTag: 38452b29-bd47-49b8-9095-363ed4974945
+		summarizeBy: none
+		sourceColumn: airline_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column aircraft_type
+		dataType: string
+		lineageTag: 5de81ba1-5933-44a4-b9fc-fe2da2197b4d
+		summarizeBy: none
+		sourceColumn: aircraft_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column origin_iata
+		dataType: string
+		lineageTag: 6692cb59-73bd-4743-a90e-8d4be411aeda
+		summarizeBy: none
+		sourceColumn: origin_iata
+
+		annotation SummarizationSetBy = Automatic
+
+	column destination_iata
+		dataType: string
+		lineageTag: ff5b193d-94a5-4a7f-9c75-ca1bf3afa282
+		summarizeBy: none
+		sourceColumn: destination_iata
+
+		annotation SummarizationSetBy = Automatic
+
+	column stand_id
+		dataType: string
+		lineageTag: f6269ccb-14d7-416a-83e3-b207fa318378
+		summarizeBy: none
+		sourceColumn: stand_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column terminal
+		dataType: string
+		lineageTag: 1e077af7-e321-4fd0-9018-95a21ce1b87b
+		summarizeBy: none
+		sourceColumn: terminal
+
+		annotation SummarizationSetBy = Automatic
+
+	column operation_type
+		dataType: string
+		lineageTag: ffe259fc-a973-4c5c-bbf9-303416d426a2
+		summarizeBy: none
+		sourceColumn: operation_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column scheduled_start
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 37ae3814-2e65-40d9-8751-9f2acda1f487
+		summarizeBy: none
+		sourceColumn: scheduled_start
+
+		variation Variation
+			isDefault
+			relationship: 02bbe6df-30b1-43c4-beb7-23b82d8fead4
+			defaultHierarchy: LocalDateTable_cbef7286-c48b-4cb7-b0ff-ee741014a3ad.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_start
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2435f9ad-4546-49a5-bcd8-77f6b2dadb14
+		summarizeBy: none
+		sourceColumn: actual_start
+
+		variation Variation
+			isDefault
+			relationship: 3bbe0c26-95d4-40be-be73-13e4653a5cb1
+			defaultHierarchy: LocalDateTable_66da801d-79e4-4d9e-8a46-b6f19934c934.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column scheduled_end
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4e2d5071-24ac-4125-bd3c-cb819647587a
+		summarizeBy: none
+		sourceColumn: scheduled_end
+
+		variation Variation
+			isDefault
+			relationship: a7cc25b9-5db0-4587-a457-85f1e56b06c5
+			defaultHierarchy: LocalDateTable_9f5226db-e2d4-45a1-a784-f820396a1aae.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_end
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 52a6d67e-fca8-42fb-83a6-ab52df6feceb
+		summarizeBy: none
+		sourceColumn: actual_end
+
+		variation Variation
+			isDefault
+			relationship: 11fd417c-40e8-452b-9866-dccab870cdbc
+			defaultHierarchy: LocalDateTable_fa9817d9-aaa4-4bfd-b419-125b91b8114b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column delay_minutes
+		dataType: int64
+		formatString: 0
+		lineageTag: 7d88663d-4c54-489f-8852-19557d8badc8
+		summarizeBy: sum
+		sourceColumn: delay_minutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column resource_units_assigned
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f78da5a-78ff-43c8-a878-7d31169ad97c
+		summarizeBy: sum
+		sourceColumn: resource_units_assigned
+
+		annotation SummarizationSetBy = Automatic
+
+	column resource_units_capacity
+		dataType: int64
+		formatString: 0
+		lineageTag: 2cb154a7-bb47-4469-b779-eef0a143f25e
+		summarizeBy: sum
+		sourceColumn: resource_units_capacity
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_status
+		dataType: string
+		lineageTag: 3c1a6dfd-0b33-47a7-8b94-6e2e47d0d1e6
+		summarizeBy: none
+		sourceColumn: event_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column route
+		dataType: string
+		lineageTag: 185cff90-5d89-4dfd-8a48-127dd2c6ddfc
+		summarizeBy: none
+		sourceColumn: route
+
+		annotation SummarizationSetBy = Automatic
+
+	column scheduled_duration_min
+		dataType: int64
+		formatString: 0
+		lineageTag: 71e6875d-964c-49c0-85ce-8062ca52e0dd
+		summarizeBy: sum
+		sourceColumn: scheduled_duration_min
+
+		annotation SummarizationSetBy = Automatic
+
+	column turnaround_duration_min
+		dataType: int64
+		formatString: 0
+		lineageTag: 820cde8f-3c6a-4700-b2a8-7d4d6143e714
+		summarizeBy: sum
+		sourceColumn: turnaround_duration_min
+
+		annotation SummarizationSetBy = Automatic
+
+	column duration_variance_min
+		dataType: int64
+		formatString: 0
+		lineageTag: 2582ec31-5630-40b7-ac4c-e9a14b15a041
+		summarizeBy: sum
+		sourceColumn: duration_variance_min
+
+		annotation SummarizationSetBy = Automatic
+
+	column delay_bucket
+		dataType: string
+		lineageTag: 410272b4-f4c2-4459-bf61-2a28675b100b
+		summarizeBy: none
+		sourceColumn: delay_bucket
+
+		annotation SummarizationSetBy = Automatic
+
+	column resource_utilization_pct
+		dataType: double
+		lineageTag: fbde0ea2-6d75-4d3d-ae8a-65f960753e88
+		summarizeBy: sum
+		sourceColumn: resource_utilization_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_delayed
+		dataType: int64
+		formatString: 0
+		lineageTag: 57808d4f-db22-492b-836f-3f4e6744e02b
+		summarizeBy: sum
+		sourceColumn: is_delayed
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1479e086-2802-4836-ad2d-a9572fc80d63
+		summarizeBy: none
+		sourceColumn: event_date
+
+		variation Variation
+			isDefault
+			relationship: 1f43ea3c-5d8e-499d-a528-45269f516513
+			defaultHierarchy: LocalDateTable_7f514b81-9802-48e8-a008-c5be9540d137.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column scheduled_hour
+		dataType: int64
+		formatString: 0
+		lineageTag: 00f2c57a-cad7-44e5-ad14-810e06740499
+		summarizeBy: sum
+		sourceColumn: scheduled_hour
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_ground_operations = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("E:\airport-ground-operations-analytics\data\powerbi\fact_ground_operations.csv"), [Delimiter = ",", Columns = 27, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"event_id", type text}, {"event_timestamp", type datetime}, {"flight_number", type text}, {"airline_code", type text}, {"aircraft_type", type text}, {"origin_iata", type text}, {"destination_iata", type text}, {"stand_id", type text}, {"terminal", type text}, {"operation_type", type text}, {"scheduled_start", type datetime}, {"actual_start", type datetime}, {"scheduled_end", type datetime}, {"actual_end", type datetime}, {"delay_minutes", Int64.Type}, {"resource_units_assigned", Int64.Type}, {"resource_units_capacity", Int64.Type}, {"event_status", type text}, {"route", type text}, {"scheduled_duration_min", Int64.Type}, {"turnaround_duration_min", Int64.Type}, {"duration_variance_min", Int64.Type}, {"delay_bucket", type text}, {"resource_utilization_pct", type number}, {"is_delayed", Int64.Type}, {"event_date", type date}, {"scheduled_hour", Int64.Type}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

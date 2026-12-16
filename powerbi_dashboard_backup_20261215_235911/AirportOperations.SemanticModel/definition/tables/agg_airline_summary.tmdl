@@ -1,0 +1,71 @@
+table agg_airline_summary
+	lineageTag: c2457136-8899-420f-a37a-1a8279cd3af7
+
+	column airline_code
+		dataType: string
+		lineageTag: 8400779c-2ae4-4d3d-b0d8-87e473f0a851
+		summarizeBy: none
+		sourceColumn: airline_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column flights_handled
+		dataType: int64
+		formatString: 0
+		lineageTag: 994c221d-7f72-4bd7-8011-88c385c30956
+		summarizeBy: none
+		sourceColumn: flights_handled
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_operations
+		dataType: int64
+		formatString: 0
+		lineageTag: 0017a3cf-083c-4193-af08-c483a1ed8316
+		summarizeBy: none
+		sourceColumn: total_operations
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_delay_min
+		dataType: double
+		lineageTag: b61c4bc6-5421-474e-8294-8c3a3ecc276b
+		summarizeBy: none
+		sourceColumn: avg_delay_min
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column on_time_rate_pct
+		dataType: double
+		lineageTag: aba8c0d2-610d-43d2-b86f-6f58e1ae194c
+		summarizeBy: none
+		sourceColumn: on_time_rate_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_resource_utilization_pct
+		dataType: double
+		lineageTag: b48c2f30-1d44-4801-af3a-323c35327a90
+		summarizeBy: none
+		sourceColumn: avg_resource_utilization_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition agg_airline_summary = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("E:\airport-ground-operations-analytics\data\powerbi\agg_airline_summary.csv"), [Delimiter = ",", Columns = 6, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"airline_code", type text}, {"flights_handled", Int64.Type}, {"total_operations", Int64.Type}, {"avg_delay_min", type number}, {"on_time_rate_pct", type number}, {"avg_resource_utilization_pct", type number}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

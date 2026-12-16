@@ -1,0 +1,127 @@
+table fact_flight_delays
+	lineageTag: 31940e47-c0f5-4af8-8c9a-afb8f4801eb6
+
+	column flight_number
+		dataType: string
+		lineageTag: ca8f91bc-c444-4bc9-8195-ff098bcc48ca
+		summarizeBy: none
+		sourceColumn: flight_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column airline_code
+		dataType: string
+		lineageTag: 57ee19bf-fe22-4c4f-9918-9e8a6355ca68
+		summarizeBy: none
+		sourceColumn: airline_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column aircraft_type
+		dataType: string
+		lineageTag: 9f6b5be3-390e-434f-9b98-50bdb9d5ca82
+		summarizeBy: none
+		sourceColumn: aircraft_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column origin_iata
+		dataType: string
+		lineageTag: 6c7ae7e4-120a-4460-b987-0a5c1746a675
+		summarizeBy: none
+		sourceColumn: origin_iata
+
+		annotation SummarizationSetBy = Automatic
+
+	column destination_iata
+		dataType: string
+		lineageTag: 145701f1-a5eb-41b8-a852-dd82bc94788a
+		summarizeBy: none
+		sourceColumn: destination_iata
+
+		annotation SummarizationSetBy = Automatic
+
+	column stand_id
+		dataType: string
+		lineageTag: 2bc362cc-502a-4c31-9d75-df675b7ab2d7
+		summarizeBy: none
+		sourceColumn: stand_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column terminal
+		dataType: string
+		lineageTag: 834c4540-203a-40d8-b81a-f973098846b4
+		summarizeBy: none
+		sourceColumn: terminal
+
+		annotation SummarizationSetBy = Automatic
+
+	column operation_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 275eb072-5ce3-486e-a694-5c76a669613a
+		summarizeBy: sum
+		sourceColumn: operation_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_delay_min
+		dataType: double
+		lineageTag: 920c4c9b-e97d-4958-9ebf-d70dec4891dc
+		summarizeBy: sum
+		sourceColumn: avg_delay_min
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column max_delay_min
+		dataType: int64
+		formatString: 0
+		lineageTag: adb5c3e2-69d8-442c-847a-e61a665ea1a4
+		summarizeBy: sum
+		sourceColumn: max_delay_min
+
+		annotation SummarizationSetBy = Automatic
+
+	column delayed_operations
+		dataType: int64
+		formatString: 0
+		lineageTag: 487ba888-094b-4268-af7f-60d32d7886fb
+		summarizeBy: sum
+		sourceColumn: delayed_operations
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_resource_utilization_pct
+		dataType: double
+		lineageTag: ef074ad1-c59a-41ca-ac68-0e0fcb899c32
+		summarizeBy: sum
+		sourceColumn: avg_resource_utilization_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_operation_minutes
+		dataType: int64
+		formatString: 0
+		lineageTag: dad45856-3bf9-4268-a0f4-1a50f29074bd
+		summarizeBy: sum
+		sourceColumn: total_operation_minutes
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_flight_delays = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("E:\airport-ground-operations-analytics\data\powerbi\fact_flight_delays.csv"), [Delimiter = ",", Columns = 13, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"flight_number", type text}, {"airline_code", type text}, {"aircraft_type", type text}, {"origin_iata", type text}, {"destination_iata", type text}, {"stand_id", type text}, {"terminal", type text}, {"operation_count", Int64.Type}, {"avg_delay_min", type number}, {"max_delay_min", Int64.Type}, {"delayed_operations", Int64.Type}, {"avg_resource_utilization_pct", type number}, {"total_operation_minutes", Int64.Type}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

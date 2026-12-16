@@ -1,0 +1,35 @@
+model Model
+	culture: en-GB
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["agg_airline_summary","agg_operation_type_summary","agg_stand_utilization","audit_quarantined_events","dim_operations","dim_stands","fact_flight_delays","fact_ground_operations","_Measures"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table agg_airline_summary
+ref table agg_operation_type_summary
+ref table agg_stand_utilization
+ref table audit_quarantined_events
+ref table dim_operations
+ref table dim_stands
+ref table fact_flight_delays
+ref table fact_ground_operations
+ref table DateTableTemplate_a09d32fe-c921-4246-8ba1-f8c42a676855
+ref table LocalDateTable_3a00d722-952a-4e27-aa36-353c4ab3386b
+ref table LocalDateTable_cbef7286-c48b-4cb7-b0ff-ee741014a3ad
+ref table LocalDateTable_66da801d-79e4-4d9e-8a46-b6f19934c934
+ref table LocalDateTable_9f5226db-e2d4-45a1-a784-f820396a1aae
+ref table LocalDateTable_fa9817d9-aaa4-4bfd-b419-125b91b8114b
+ref table LocalDateTable_7f514b81-9802-48e8-a008-c5be9540d137
+ref table _Measures
+ref table audit_validation_errors
+
+ref cultureInfo en-GB
+
