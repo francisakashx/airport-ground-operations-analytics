@@ -47,6 +47,3 @@ python3 -m src.pipeline --mode distributed --flights 36 --seed 2026
 ```
 
 To target an AWS S3 bucket instead of LocalStack, clear `S3_ENDPOINT_URL` in `.env`, set `S3_BUCKET` and `AWS_REGION`, and configure standard AWS IAM credentials (`aws configure` or environment variables).
-
-## License
-MIT License — see `LICENSE`.
